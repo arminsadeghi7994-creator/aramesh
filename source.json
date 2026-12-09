@@ -1,0 +1,25 @@
+{
+ "name": "آرامش",
+ "subtitle": "Aramesh",
+ "description": "دعاها با متن، ترجمه و دنبال‌کردن خط‌به‌خط.",
+ "iconURL": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/icon.png",
+ "tintColor": "#E6C77E",
+ "apps": [
+  {
+   "name": "Aramesh",
+   "bundleIdentifier": "com.duaapp.smhyxu",
+   "developerName": "Aramesh",
+   "subtitle": "دعا با متن و ترجمه",
+   "localizedDescription": "دعاها با صدای قاری، متن عربی، ترجمهٔ فارسی و دنبال‌کردن خط‌به‌خط. بدون اینترنت و با صفحهٔ قفل.",
+   "iconURL": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/icon.png",
+   "tintColor": "#E6C77E",
+   "category": "lifestyle",
+   "versions": [],
+   "appPermissions": {
+    "entitlements": [],
+    "privacy": {}
+   }
+  }
+ ],
+ "news": []
+}
