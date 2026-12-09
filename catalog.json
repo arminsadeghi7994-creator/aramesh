@@ -1,4 +1,50 @@
 {
- "packs": [],
- "removed": []
+ "packs": [
+  {
+   "id": "names",
+   "rev": 1,
+   "title": "نام‌های خدا",
+   "url": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/packs/names.aramesh",
+   "bytes": 2179485,
+   "builtIn": true
+  },
+  {
+   "id": "zarrab",
+   "rev": 1,
+   "title": "صلوات ضرّاب اصفهانی",
+   "url": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/packs/zarrab.aramesh",
+   "bytes": 15149669,
+   "builtIn": true
+  },
+  {
+   "id": "ashura",
+   "rev": 1,
+   "title": "زیارت عاشورا",
+   "url": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/packs/ashura.aramesh",
+   "bytes": 17512861,
+   "builtIn": true
+  },
+  {
+   "id": "tawassul",
+   "rev": 1,
+   "title": "دعای توسل",
+   "url": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/packs/tawassul.aramesh",
+   "bytes": 24345065,
+   "builtIn": true
+  },
+  {
+   "id": "kumayl",
+   "rev": 1,
+   "title": "دعای کمیل",
+   "url": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/packs/kumayl.aramesh",
+   "bytes": 44063779,
+   "builtIn": true
+  }
+ ],
+ "removed": [],
+ "app": {
+  "version": "1.1",
+  "build": 2,
+  "note": "دعاها خودکار به‌روز می‌شوند"
+ }
 }

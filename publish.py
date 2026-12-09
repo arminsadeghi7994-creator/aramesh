@@ -6,7 +6,7 @@
 
 Layout of the GitHub repository (OWNER/aramesh):
   catalog.json, source.json, icon.png, packs/<id>.aramesh   ← in the repository itself
-  release "v<version>": Aramesh.ipa                         ← over 100 MB, so it goes in a release
+  app/Aramesh-<version>.ipa — the slim install (no audio; the duas arrive through catalog.json)
 
 Usage:
   publish.py --owner NAME --packs DIR [--ipa FILE --version 1.1 --build 2 --note "…"] --out DIR
@@ -34,6 +34,8 @@ def main():
     ap.add_argument("--repo", default="aramesh")
     ap.add_argument("--packs", required=True)
     ap.add_argument("--removed", nargs="*", default=[])
+    ap.add_argument("--builtin", nargs="*", default=["kumayl", "ashura", "tawassul", "zarrab", "names"],
+                    help="ids that also ship inside the full install")
     ap.add_argument("--ipa")
     ap.add_argument("--version")
     ap.add_argument("--build", type=int)
@@ -63,6 +65,9 @@ def main():
             "url": f"{raw}/packs/{name}",
             "bytes": os.path.getsize(path),
         })
+        if m["id"] in a.builtin:
+            packs[-1]["builtIn"] = True
+    packs.sort(key=lambda p: p["bytes"])   # small ones first, so something appears quickly
     json.dump(state, open(state_path, "w"), indent=1)
 
     catalog = {"packs": packs, "removed": a.removed}
@@ -104,7 +109,7 @@ def main():
             "buildVersion": str(a.build),
             "date": datetime.date.today().isoformat(),
             "localizedDescription": a.note or f"نسخهٔ {a.version}",
-            "downloadURL": f"{base}/releases/download/v{a.version}/Aramesh.ipa",
+            "downloadURL": f"{raw}/app/Aramesh-{a.version}.ipa",
             "size": os.path.getsize(a.ipa),
             "minOSVersion": "18.0",
         })

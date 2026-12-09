@@ -1,1 +1,22 @@
-{}
+{
+ "ashura": {
+  "rev": 1,
+  "sha": "1a391aaaabf0e31694bc13113466837bbd63f2f36255b414ee5fd48bb054dfc2"
+ },
+ "kumayl": {
+  "rev": 1,
+  "sha": "648ff9705cd663f06aeb123eed5b65f27d3ddaaf115880d893d98526466c4584"
+ },
+ "names": {
+  "rev": 1,
+  "sha": "0df5342bd8eb9a5ee76814f95e8a77b0c89ec27e948dfa74e4082db8bec1e6ab"
+ },
+ "tawassul": {
+  "rev": 1,
+  "sha": "c9201a28e9807be60f17ee43abff0fe0877f676c5af328c44cff6a4bf45204eb"
+ },
+ "zarrab": {
+  "rev": 1,
+  "sha": "98e451e3e2b04ae2e56d68d92d60f464b8efc016185fe8d51c54bdda0f405665"
+ }
+}
