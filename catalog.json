@@ -2,42 +2,42 @@
  "packs": [
   {
    "id": "names",
-   "rev": 1,
+   "rev": 2,
    "title": "نام‌های خدا",
    "url": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/packs/names.aramesh",
-   "bytes": 2179485,
+   "bytes": 2182024,
    "builtIn": true
   },
   {
    "id": "zarrab",
-   "rev": 1,
+   "rev": 2,
    "title": "صلوات ضرّاب اصفهانی",
    "url": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/packs/zarrab.aramesh",
-   "bytes": 15149669,
+   "bytes": 15157545,
    "builtIn": true
   },
   {
    "id": "ashura",
-   "rev": 1,
+   "rev": 2,
    "title": "زیارت عاشورا",
    "url": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/packs/ashura.aramesh",
-   "bytes": 17512861,
+   "bytes": 17521835,
    "builtIn": true
   },
   {
    "id": "tawassul",
-   "rev": 1,
+   "rev": 2,
    "title": "دعای توسل",
    "url": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/packs/tawassul.aramesh",
-   "bytes": 24345065,
+   "bytes": 24353266,
    "builtIn": true
   },
   {
    "id": "kumayl",
-   "rev": 1,
+   "rev": 2,
    "title": "دعای کمیل",
    "url": "https://raw.githubusercontent.com/arminsadeghi7994-creator/aramesh/main/packs/kumayl.aramesh",
-   "bytes": 44063779,
+   "bytes": 44083638,
    "builtIn": true
   }
  ],
