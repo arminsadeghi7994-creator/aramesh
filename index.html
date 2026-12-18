@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Najva">
+<meta name="theme-color" content="#070B1A">
+<title>Najva</title>
+<link rel="manifest" href="web/manifest.webmanifest">
+<link rel="apple-touch-icon" href="web/img/icon-180.png">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- HOME -->
+  <section id="home" class="view">
+    <div class="hero">
+      <img class="sky a" alt=""><img class="sky b" alt="">
+      <div class="hero-shade"></div>
+      <header class="hero-top">
+        <div>
+          <h1 class="brand">Najva</h1>
+          <div class="dates" id="dates"></div>
+        </div>
+      </header>
+      <button class="next" id="nextBtn">
+        <div class="next-label" id="nextLabel"></div>
+        <div class="count" id="count">--:--:--</div>
+        <div class="place" id="place"></div>
+        <div class="times glass" id="times"></div>
+      </button>
+    </div>
+
+    <div class="content">
+      <div id="installTip" class="tip" hidden>
+        برای نصب: دکمهٔ <b>اشتراک‌گذاری</b> سافاری را بزنید و <b>Add to Home Screen</b> را انتخاب کنید.
+      </div>
+      <div class="tools">
+        <button class="tool" data-go="qibla"><img src="web/img/icon_qibla.jpg" alt=""><span>قبله‌نما</span></button>
+        <button class="tool" data-go="tasbih"><img src="web/img/icon_tasbih.jpg" alt=""><span>ذکرشمار</span></button>
+        <button class="tool" data-go="prayers"><div class="tool-ic">🕌</div><span>اوقات شرعی</span></button>
+      </div>
+      <div id="continue"></div>
+      <h2 class="section"><span>✦</span> دعاها</h2>
+      <div class="shelf" id="shelf"></div>
+      <p class="foot">نسخهٔ وب Najva · بعد از یک بار باز شدن، بدون اینترنت هم کار می‌کند.</p>
+    </div>
+  </section>
+
+  <!-- READER -->
+  <section id="reader" class="view" hidden>
+    <div class="paper"></div>
+    <div class="topbar">
+      <button class="round" data-back>‹</button>
+      <div class="tb-title" id="rTitle"></div>
+      <button class="round" id="trBtn" title="ترجمه">ف</button>
+    </div>
+    <div class="banner"><img id="rCover" alt=""></div>
+    <div class="status" id="rStatus"></div>
+    <div class="lines" id="lines"></div>
+    <div class="player glass">
+      <div class="bar"><input type="range" id="seek" min="0" max="1000" value="0"><div class="tt"><span id="cur">0:00</span><span id="dur">0:00</span></div></div>
+      <div class="ctrl">
+        <button id="back10">↺10</button>
+        <button id="play" class="play">▶</button>
+        <button id="fwd10">10↻</button>
+        <button id="speed">1×</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRAYERS -->
+  <section id="prayers" class="view dark" hidden>
+    <img class="sky full" id="pSky" alt="">
+    <div class="shade"></div>
+    <div class="topbar"><button class="round" data-back>‹</button><div class="tb-title">اوقات شرعی</div><span></span></div>
+    <div class="pbody">
+      <div class="next-label" id="pNext"></div>
+      <div class="count" id="pCount"></div>
+      <div class="place" id="pPlace"></div>
+      <div class="daynav"><button id="dPrev">›</button><div id="dLabel"></div><button id="dNext">‹</button></div>
+      <div class="plist glass" id="plist"></div>
+      <button class="pill" id="locBtn">📍 استفاده از موقعیت من</button>
+      <p class="note">روش محاسبه: مؤسسهٔ ژئوفیزیک دانشگاه تهران (شیعه)</p>
+    </div>
+  </section>
+
+  <!-- TASBIH -->
+  <section id="tasbih" class="view dark" hidden>
+    <div class="paperdark"></div>
+    <div class="topbar"><button class="round" data-back>‹</button><div class="tb-title">ذکرشمار</div><button class="round" id="tReset">↺</button></div>
+    <div class="tmodes" id="tModes"></div>
+    <button class="ring" id="ring">
+      <div class="beads" id="beads"></div>
+      <div class="tcenter"><div class="tar" id="tAr"></div><div class="tnum" id="tNum">0</div><div class="tof" id="tOf"></div></div>
+    </button>
+    <p class="note">روی دانه‌ها بزنید</p>
+  </section>
+
+  <!-- QIBLA -->
+  <section id="qibla" class="view dark" hidden>
+    <img class="sky full" src="web/img/sky_night.jpg" alt="">
+    <div class="shade"></div>
+    <div class="topbar"><button class="round" data-back>‹</button><div class="tb-title">قبله‌نما</div><span></span></div>
+    <div class="qbody">
+      <div class="dialwrap">
+        <div class="beam" id="beam"></div>
+        <img class="dial" id="dial" src="web/img/compass_dial.jpg" alt="">
+        <div class="kaaba" id="kaaba">🕋</div>
+        <div class="pointer">▲</div>
+      </div>
+      <div class="qinfo" id="qInfo">برای روشن شدن قطب‌نما بزنید</div>
+      <button class="pill" id="qStart">روشن کردن قطب‌نما</button>
+    </div>
+  </section>
+</div>
+<script src="web/app.js"></script>
+</body>
+</html>
