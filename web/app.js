@@ -260,9 +260,9 @@ function renderPrayers() {
 $('#dPrev').onclick = () => { dayOff--; renderPrayers(); };
 $('#dNext').onclick = () => { dayOff++; renderPrayers(); };
 $('#nextBtn').onclick = () => go('prayers');
-$('#locBtn').onclick = () => {
+function locate(quiet) {
   if (!navigator.geolocation) return;
-  $('#locBtn').textContent = '… در حال پیدا کردن';
+  if (!quiet) $('#locBtn').textContent = '… در حال پیدا کردن';
   navigator.geolocation.getCurrentPosition(async p => {
     place = { lat: p.coords.latitude, lng: p.coords.longitude, name: 'موقعیت شما' };
     try {
@@ -273,8 +273,9 @@ $('#locBtn').onclick = () => {
     store.set('place', place);
     $('#locBtn').textContent = '📍 ' + place.name;
     renderPrayers(); renderHome();
-  }, () => { $('#locBtn').textContent = 'اجازهٔ موقعیت داده نشد'; }, { enableHighAccuracy: false, timeout: 15000 });
-};
+  }, () => { if (!quiet) $('#locBtn').textContent = 'اجازهٔ موقعیت داده نشد'; }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 3600e3 });
+}
+$('#locBtn').onclick = () => locate(false);
 
 // ---------- Tasbih ----------
 const MODES = [
@@ -331,6 +332,12 @@ $('#qStart').onclick = async () => {
 
 // ---------- Start ----------
 renderHome(); renderShelf();
+// Find where she is by itself: ask once on first open, then refresh quietly on every open.
+(async () => {
+  let state = 'prompt';
+  try { state = (await navigator.permissions.query({ name: 'geolocation' })).state; } catch {}
+  if (state === 'granted' || !store.get('place')) locate(true);
+})();
 setInterval(() => { if (!$('#home').hidden) renderHome(); if (!$('#prayers').hidden) renderPrayers(); }, 1000);
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 if (!standalone && /iPhone|iPad/.test(navigator.userAgent)) $('#installTip').hidden = false;
