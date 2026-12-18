@@ -114,3 +114,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .beam{position:absolute;left:50%;top:0;width:10px;height:150px;margin-left:-5px;background:linear-gradient(transparent,var(--gold));filter:blur(4px);opacity:0;transition:opacity .4s}
 .beam.on{opacity:.8}
 .qinfo{font-size:15px;font-weight:700;margin-top:12px}
+
+/* On a computer or tablet, show the app as a phone-sized column so the paintings stay sharp. */
+@media (min-width: 620px) {
+  html { background: #05070F url(img/sky_night.jpg) center/cover fixed; }
+  body { background: transparent; }
+  body::before { content: ""; position: fixed; inset: 0; -webkit-backdrop-filter: blur(40px) brightness(.45); backdrop-filter: blur(40px) brightness(.45); }
+  #app { position: relative; max-width: 440px; margin: 24px auto; border-radius: 36px; overflow: hidden; box-shadow: 0 30px 80px #000c; background: var(--bg); min-height: calc(100vh - 48px); }
+  .sky.full, .shade, .paper, .paperdark { position: absolute; }
+  .player { position: sticky; left: auto; right: auto; margin: 0 12px; }
+  #reader .topbar { position: sticky; }
+}
