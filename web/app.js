@@ -114,18 +114,6 @@ function renderShelf() {
   $('#continue').innerHTML = d && store.get('pos.' + d.id, 0) > 20 ? `<button class="card" data-dua="${d.id}"><img src="${cover(d.id)}" alt=""><div><small>ادامهٔ خواندن</small><div style="font:22px Sche,serif">${d.title}</div></div></button>` : '';
 }
 
-// ---------- Tilted covers ----------
-function tiltAt(card, x, y) {
-  const r = card.getBoundingClientRect(), px = (x - r.left) / r.width - .5, py = (y - r.top) / r.height - .5;
-  card.style.transform = `perspective(600px) rotateY(${px * 16}deg) rotateX(${-py * 12}deg) scale(1.03)`;
-  card.style.setProperty('--gx', `${50 - px * 90}%`);
-}
-const untilt = card => { card.style.transform = ''; card.style.setProperty('--gx', '50%'); };
-document.addEventListener('pointermove', e => { const c = e.target.closest('.cover'); if (c && e.pointerType === 'mouse') tiltAt(c, e.clientX, e.clientY); });
-document.addEventListener('pointerout', e => { const c = e.target.closest('.cover'); if (c) untilt(c); });
-document.addEventListener('touchstart', e => { const c = e.target.closest('.cover'); if (c) tiltAt(c, e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-document.addEventListener('touchend', e => { const c = e.target.closest('.cover'); if (c) setTimeout(() => untilt(c), 120); }, { passive: true });
-
 // ---------- Router ----------
 function go(view, push = true) {
   $$('.view').forEach(v => v.hidden = v.id !== view);
@@ -212,12 +200,6 @@ $('#lines').addEventListener('click', e => {
   const ln = e.target.closest('.ln'); if (!ln) return;
   audio.currentTime = lines[+ln.dataset.i].t; audio.play();
 });
-window.addEventListener('scroll', () => {
-  if ($('#reader').hidden) return;
-  const p = Math.min(1, window.scrollY / 220);
-  $('.banner').style.transform = `scale(${1 + p * 0.08})`;
-  $('.banner').style.opacity = 1 - p * 0.5;
-}, { passive: true });
 ['touchmove', 'wheel'].forEach(ev => window.addEventListener(ev, () => { userScrolled = Date.now(); }, { passive: true }));
 function follow() {
   const t = audio.currentTime;
