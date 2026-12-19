@@ -1,5 +1,5 @@
 // Najva web: the app itself is kept for offline use; each supplication is kept once it has been opened.
-const SHELL = 'najva-shell-v3', PACKS = 'najva-packs-v1';
+const SHELL = 'najva-shell-v4', PACKS = 'najva-packs-v1';
 const FILES = ['./', 'index.html', 'web/style.css', 'web/app.js', 'web/manifest.webmanifest',
   'web/fonts/Vazirmatn-Regular.ttf', 'web/fonts/Vazirmatn-Bold.ttf', 'web/fonts/ScheherazadeNew-Regular.ttf',
   ...['dawn', 'morning', 'noon', 'afternoon', 'sunset', 'night'].map(n => `web/img/sky_${n}.jpg`),

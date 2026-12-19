@@ -102,6 +102,7 @@ function renderHome() {
   $('#nextLabel').textContent = 'تا ' + NAMES[n.k];
   $('#count').textContent = countdown(n.t - now);
   $('#place').textContent = '📍 ' + place.name;
+  $('#times').classList.toggle('urgent', n.t - now < 600e3);
   $('#times').innerHTML = AZANS.map(k => `<div class="${k === n.k ? 'on' : ''}">${SHORT[k]}<b>${hm(day[k])}</b></div>`).join('');
 }
 function renderShelf() {
@@ -112,6 +113,18 @@ function renderShelf() {
   const last = store.get('last'), d = DUAS.find(x => x.id === last);
   $('#continue').innerHTML = d && store.get('pos.' + d.id, 0) > 20 ? `<button class="card" data-dua="${d.id}"><img src="${cover(d.id)}" alt=""><div><small>ادامهٔ خواندن</small><div style="font:22px Sche,serif">${d.title}</div></div></button>` : '';
 }
+
+// ---------- Tilted covers ----------
+function tiltAt(card, x, y) {
+  const r = card.getBoundingClientRect(), px = (x - r.left) / r.width - .5, py = (y - r.top) / r.height - .5;
+  card.style.transform = `perspective(600px) rotateY(${px * 16}deg) rotateX(${-py * 12}deg) scale(1.03)`;
+  card.style.setProperty('--gx', `${50 - px * 90}%`);
+}
+const untilt = card => { card.style.transform = ''; card.style.setProperty('--gx', '50%'); };
+document.addEventListener('pointermove', e => { const c = e.target.closest('.cover'); if (c && e.pointerType === 'mouse') tiltAt(c, e.clientX, e.clientY); });
+document.addEventListener('pointerout', e => { const c = e.target.closest('.cover'); if (c) untilt(c); });
+document.addEventListener('touchstart', e => { const c = e.target.closest('.cover'); if (c) tiltAt(c, e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+document.addEventListener('touchend', e => { const c = e.target.closest('.cover'); if (c) setTimeout(() => untilt(c), 120); }, { passive: true });
 
 // ---------- Router ----------
 function go(view, push = true) {
@@ -199,6 +212,12 @@ $('#lines').addEventListener('click', e => {
   const ln = e.target.closest('.ln'); if (!ln) return;
   audio.currentTime = lines[+ln.dataset.i].t; audio.play();
 });
+window.addEventListener('scroll', () => {
+  if ($('#reader').hidden) return;
+  const p = Math.min(1, window.scrollY / 220);
+  $('.banner').style.transform = `scale(${1 + p * 0.08})`;
+  $('.banner').style.opacity = 1 - p * 0.5;
+}, { passive: true });
 ['touchmove', 'wheel'].forEach(ev => window.addEventListener(ev, () => { userScrolled = Date.now(); }, { passive: true }));
 function follow() {
   const t = audio.currentTime;
@@ -297,9 +316,21 @@ function renderTasbih() {
   beads.style.transform = `rotate(${-tCount * 360 / n}deg)`;
 }
 $('#tModes').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (!b) return; tMode = +b.dataset.m; store.set('tmode', tMode); tCount = 0; tStep = 0; renderTasbih(); });
+function sparks(x, y, big) {
+  const ring = $('#ring'), n = big ? 16 : 8, reach = big ? 70 : 32;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div'), a = i / n * 360;
+    s.className = 'spark'; s.style.left = x + 'px'; s.style.top = y + 'px'; s.style.height = (big ? 18 : 11) + 'px';
+    ring.appendChild(s);
+    s.animate([{ transform: `rotate(${a}deg) translateY(0)`, opacity: 1 }, { transform: `rotate(${a}deg) translateY(${reach}px) scaleY(.2)`, opacity: 0 }],
+      { duration: big ? 900 : 500, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => s.remove();
+  }
+}
 $('#ring').onclick = () => {
   const m = MODES[tMode], target = (m.steps[tStep] || m.steps[0])[1];
   tCount++;
+  const done = m.k !== 'free' && tCount >= target;
+  sparks(165, done ? 165 : 311, done);
   if (navigator.vibrate) navigator.vibrate(12);
   if (m.k !== 'free' && tCount >= target) {
     if (tStep < m.steps.length - 1) { tStep++; tCount = 0; } else { $('#tAr').textContent = 'تقبّل الله'; tCount = target; }
