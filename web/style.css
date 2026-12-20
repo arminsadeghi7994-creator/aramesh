@@ -138,3 +138,129 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* Sparks */
 .spark { position: absolute; width: 2px; border-radius: 2px; background: #F0D08A; pointer-events: none; transform-origin: 50% 0; }
+
+
+/* ================= v6: tabs, splash and effects (matching the iPhone app) ================= */
+.nast{font-family:Nast,serif;font-weight:400}
+
+/* Shiny text: a gold sheen crossing now and then */
+.shiny{background-image:linear-gradient(100deg,var(--gold) 0 42%,#FFF6DC 50%,var(--gold) 58% 100%);background-size:300% 100%;background-position:100% 0;
+  -webkit-background-clip:text;background-clip:text;color:var(--gold);-webkit-text-fill-color:transparent;animation:shine 3.1s ease-in-out infinite}
+@keyframes shine{0%{background-position:100% 0}50%,100%{background-position:0 0}}
+.brand.shiny{text-shadow:none;filter:drop-shadow(0 2px 8px #0008)}
+
+/* Tabs */
+.tabview{padding-bottom:calc(env(safe-area-inset-bottom) + 90px)}
+#tabbar{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 10px);display:flex;gap:4px;
+  padding:6px;border-radius:99px;background:rgba(14,18,34,.62);color:#fff;box-shadow:0 10px 30px #0006;transition:transform .35s,opacity .35s}
+#tabbar button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:700;padding:6px 18px;border-radius:99px;opacity:.7;transition:background .3s,opacity .3s}
+#tabbar .ti{font-size:17px;line-height:1.1}
+#tabbar button.on{opacity:1;background:rgba(240,208,138,.18);color:var(--gold)}
+#tabbar.away{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+.thead{position:relative;display:flex;align-items:baseline;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 18px) 20px 6px}
+.thead h2{font-size:30px;margin:0;margin-inline-end:auto;line-height:2.6;padding:0 8px}
+.thead h2.shiny{background-image:linear-gradient(100deg,var(--gt) 0 42%,var(--gs) 50%,var(--gt) 58% 100%)}
+:root{--gt:#9A7426;--gs:#E9C877}
+@media (prefers-color-scheme:dark){:root{--gt:#E2C27A;--gs:#FFF3D0}}
+.thead small{color:var(--soft);font-size:12px}
+
+/* Splash */
+#splash{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;transition:opacity .6s,transform .6s}
+#splash.gone{opacity:0;transform:scale(1.08);pointer-events:none}
+#splash>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:settle 2.8s cubic-bezier(.2,.7,.3,1) both}
+#splash:after{content:"";position:absolute;inset:0;background:linear-gradient(#0002,#000a)}
+@keyframes settle{from{transform:scale(1.18);opacity:0}25%{opacity:1}to{transform:scale(1.04)}}
+#dust{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.sp-text{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;margin-top:-40px}
+.bism{font:26px Sche,serif;color:#fffd;direction:rtl}
+.bism span,.sp-name span{display:inline-block;opacity:0;filter:blur(12px);transform:translateY(14px);animation:blurin .55s cubic-bezier(.2,.8,.3,1) forwards}
+.bism span:nth-child(1){animation-delay:.35s}.bism span:nth-child(2){animation-delay:.51s}.bism span:nth-child(3){animation-delay:.67s}.bism span:nth-child(4){animation-delay:.83s}
+.sp-name{font:300 54px/1 "Iowan Old Style",Georgia,serif;letter-spacing:4px;color:var(--gold);direction:ltr;text-shadow:0 0 18px #F0D08A88}
+.sp-name span:nth-child(1){animation-delay:1s}.sp-name span:nth-child(2){animation-delay:1.09s}.sp-name span:nth-child(3){animation-delay:1.18s}.sp-name span:nth-child(4){animation-delay:1.27s}.sp-name span:nth-child(5){animation-delay:1.36s}
+.sp-sub{font-size:10px;letter-spacing:4px;color:#fff8;opacity:0;animation:fade .5s 1.7s forwards}
+@keyframes blurin{to{opacity:1;filter:blur(0);transform:none}}
+@keyframes fade{to{opacity:1}}
+
+/* Light rays */
+.rays{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:0;animation:fade 1s .2s forwards;overflow:hidden}
+.rays i{position:absolute;top:-10%;left:50%;width:70px;height:130%;margin-left:-35px;transform-origin:50% 0;
+  background:linear-gradient(rgba(240,208,138,.55),rgba(240,208,138,.18) 45%,transparent 85%);filter:blur(16px);
+  clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:sway 7s ease-in-out infinite alternate}
+.rays i:nth-child(1){--r:-28deg;animation-delay:-1s}.rays i:nth-child(2){--r:-18deg;animation-delay:-3s;opacity:.7}.rays i:nth-child(3){--r:-8deg;animation-delay:-2s}
+.rays i:nth-child(4){--r:0deg;animation-delay:-5s;opacity:.8}.rays i:nth-child(5){--r:9deg;animation-delay:-4s}.rays i:nth-child(6){--r:19deg;animation-delay:-6s;opacity:.7}.rays i:nth-child(7){--r:28deg;animation-delay:-2.5s}
+@keyframes sway{from{transform:rotate(calc(var(--r) - 3deg))}to{transform:rotate(calc(var(--r) + 3deg))}}
+.rays.small i{left:78%;top:-40%;width:50px;margin-left:-25px}
+
+/* Hero: sky that stretches and lags behind */
+.hero{will-change:transform}
+.skies{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform}
+#skyfx{position:absolute;inset:0;width:100%;height:100%}
+.hero-top,.next{z-index:2}
+
+/* Flip countdown */
+.flip{display:flex;justify-content:center;gap:5px;direction:ltr;margin:8px 0 6px}
+.flip .d{width:40px;height:56px;border-radius:12px;display:grid;place-items:center;font:300 38px/1 -apple-system,"SF Pro Rounded",system-ui;
+  background:rgba(12,18,40,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);
+  box-shadow:inset 0 -28px 0 rgba(0,0,0,.08),0 6px 16px #0004;perspective:300px;font-variant-numeric:tabular-nums}
+.flip .d span{display:block;backface-visibility:hidden}
+.flip .c{font:300 34px/56px -apple-system,system-ui;opacity:.8;width:10px;text-align:center}
+
+/* Card stack */
+.stack{position:relative;height:250px;margin-top:12px;touch-action:pan-y}
+.scard{position:absolute;left:0;right:0;bottom:0;height:190px;border-radius:26px;overflow:hidden;color:#fff;text-align:right;
+  box-shadow:0 14px 30px #0005;border:1px solid #E6C77E66;transition:transform .5s cubic-bezier(.3,1.3,.5,1),opacity .5s,filter .5s;transform-origin:50% 100%}
+.scard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scard .sh{position:absolute;inset:0;background:linear-gradient(transparent 20%,#000c)}
+.scard .tx{position:absolute;inset:auto 18px 16px 18px}
+.scard small{color:var(--gold);font-weight:700;font-size:12px}
+.scard .tt{font:26px/1.4 Sche,serif;margin:2px 0}
+.scard .tt.fa{font:700 20px Vazir}
+.scard .ln2{font-size:12px;opacity:.85}
+.hint{font-size:11px;color:var(--soft);text-align:center;margin:10px 0 0}
+
+/* Duas grid */
+.aurora{position:absolute;left:0;right:0;top:0;height:300px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.aurora i{position:absolute;width:75%;height:60%;border-radius:50%;filter:blur(50px);opacity:.35;animation:drift 14s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#E2B45A;left:-10%;top:5%}
+.aurora i:nth-child(2){background:#2FB8A8;right:-15%;top:0;animation-duration:17s;animation-delay:-5s}
+.aurora i:nth-child(3){background:#B0442E;left:20%;top:30%;animation-duration:19s;animation-delay:-9s}
+@keyframes drift{from{transform:translate(-8%,-5%) scale(1)}to{transform:translate(12%,8%) scale(1.15)}}
+.grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;padding:10px 18px 10px}
+.grid .cover{flex:none;width:auto;height:auto;aspect-ratio:160/220;opacity:.2;filter:blur(6px);transform:scale(.92) translateY(24px);
+  transition:opacity .6s,filter .6s,transform .7s cubic-bezier(.3,1.3,.5,1)}
+.grid .cover.in{opacity:1;filter:none;transform:none}
+
+/* Glare sweep */
+.glare,.cover{position:relative;overflow:hidden}
+.glare:after,.grid .cover:after{content:"";position:absolute;top:-30%;bottom:-30%;width:60%;left:-80%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.32),transparent);transform:rotate(12deg);
+  animation:glare 7s var(--d,0s) ease-in-out infinite;mix-blend-mode:plus-lighter}
+@keyframes glare{0%{left:-80%}15%,100%{left:130%}}
+
+/* Tools */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:10px 18px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:10px;font-weight:700;font-size:14px}
+.tile-img{width:100%;aspect-ratio:1;border-radius:24px;border:1px solid #E6C77E77;box-shadow:0 8px 18px #0003;background:#050A2A}
+.tile-img img{width:100%;height:100%;object-fit:cover;display:block}
+.tile-img:before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;padding:1.4px;pointer-events:none;
+  background:conic-gradient(from var(--a),transparent 0 70%,#F0D08A 97%,#fff 98.5%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:starrun 6s linear infinite}
+.pcard{position:relative;display:block;margin:6px 18px;height:130px;width:calc(100% - 36px);border-radius:22px;overflow:hidden;border:1px solid #E6C77E77;color:#fff}
+.pcard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcard-shade{position:absolute;inset:0;background:linear-gradient(transparent,#0009)}
+.pcard-row{position:absolute;inset:auto 16px 14px;display:flex;justify-content:space-between;align-items:center;font-size:17px;z-index:2}
+
+/* Tasbih stars */
+#galaxy{position:fixed;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none}
+.ring,.tmodes,#tasbih .topbar,#tasbih .note{z-index:1}
+.ringwave{position:absolute;border-radius:50%;border:3px solid #F0D08A;pointer-events:none}
+
+/* Qibla pulse */
+.pulse{position:absolute;inset:-60px;pointer-events:none;opacity:0;transition:opacity .4s}
+.pulse.on{opacity:1}
+.pulse i{position:absolute;inset:0;border-radius:50%;border:2px solid #F0D08A;opacity:0;animation:pulse 1.8s linear infinite}
+.pulse i:nth-child(2){animation-delay:.6s}.pulse i:nth-child(3){animation-delay:1.2s}
+@keyframes pulse{from{transform:scale(.45);opacity:.6}to{transform:scale(1);opacity:0}}
+
+@media (min-width:620px){#tabbar{position:fixed}#galaxy{position:absolute}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.grid .cover{opacity:1;filter:none;transform:none}.bism span,.sp-name span,.sp-sub{opacity:1;filter:none;transform:none}}

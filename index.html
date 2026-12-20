@@ -16,20 +16,33 @@
 <body>
 <div id="app">
 
-  <!-- HOME -->
-  <section id="home" class="view">
-    <div class="hero">
-      <img class="sky a" alt=""><img class="sky b" alt="">
+  <!-- SPLASH -->
+  <div id="splash" aria-hidden="true">
+    <img src="web/img/sky_night.jpg" alt="">
+    <div class="rays"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <canvas id="dust"></canvas>
+    <div class="sp-text">
+      <div class="bism"><span>بِسْمِ</span> <span>اللّٰهِ</span> <span>الرَّحْمٰنِ</span> <span>الرَّحِيمِ</span></div>
+      <div class="sp-name"><span>N</span><span>a</span><span>j</span><span>v</span><span>a</span></div>
+      <div class="sp-sub">PRAYERS · ZIYARAT · AZAN</div>
+    </div>
+  </div>
+
+  <!-- TODAY -->
+  <section id="home" class="view tabview">
+    <div class="hero" id="hero">
+      <div class="skies"><img class="sky a" alt=""><img class="sky b" alt=""></div>
       <div class="hero-shade"></div>
+      <canvas id="skyfx"></canvas>
       <header class="hero-top">
         <div>
-          <h1 class="brand">Najva</h1>
+          <h1 class="brand shiny">Najva</h1>
           <div class="dates" id="dates"></div>
         </div>
       </header>
       <button class="next" id="nextBtn">
         <div class="next-label" id="nextLabel"></div>
-        <div class="count" id="count">--:--:--</div>
+        <div class="flip" id="count"></div>
         <div class="place" id="place"></div>
         <div class="times glass" id="times"></div>
       </button>
@@ -39,17 +52,39 @@
       <div id="installTip" class="tip" hidden>
         برای نصب: دکمهٔ <b>اشتراک‌گذاری</b> سافاری را بزنید و <b>Add to Home Screen</b> را انتخاب کنید.
       </div>
-      <div class="tools">
-        <button class="tool" data-go="qibla"><img src="web/img/icon_qibla.jpg" alt=""><span>قبله‌نما</span></button>
-        <button class="tool" data-go="tasbih"><img src="web/img/icon_tasbih.jpg" alt=""><span>ذکرشمار</span></button>
-        <button class="tool" data-go="prayers"><div class="tool-ic">🕌</div><span>اوقات شرعی</span></button>
-      </div>
-      <div id="continue"></div>
-      <h2 class="section"><span>✦</span> دعاها</h2>
-      <div class="shelf" id="shelf"></div>
-      <p class="foot">نسخهٔ وب Najva · بعد از یک بار باز شدن، بدون اینترنت هم کار می‌کند.</p>
+      <div class="stack" id="stack"></div>
+      <p class="hint">برای کارت بعدی، کارت را به کنار بکشید</p>
     </div>
   </section>
+
+  <!-- DUAS -->
+  <section id="duas" class="view tabview" hidden>
+    <div class="aurora"><i></i><i></i><i></i></div>
+    <header class="thead"><h2 class="nast shiny">دعا و زیارت</h2><small>5 دعا</small></header>
+    <div class="grid" id="shelf"></div>
+    <p class="foot">نسخهٔ وب Najva · بعد از یک بار باز شدن، بدون اینترنت هم کار می‌کند.</p>
+  </section>
+
+  <!-- TOOLS -->
+  <section id="tools" class="view tabview" hidden>
+    <header class="thead"><h2 class="nast shiny">ابزار</h2></header>
+    <div class="tiles">
+      <button class="tile" data-go="qibla"><div class="tile-img glare"><img src="web/img/icon_qibla.jpg" alt=""></div><span>قبله‌نما</span></button>
+      <button class="tile" data-go="tasbih"><div class="tile-img glare" style="--d:2.4s"><img src="web/img/icon_tasbih.jpg" alt=""></div><span>ذکرشمار</span></button>
+    </div>
+    <button class="pcard" data-go="prayers">
+      <img src="web/img/sky_sunset.jpg" alt="">
+      <div class="rays small"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pcard-shade"></div>
+      <div class="pcard-row"><b>اوقات شرعی</b><span>‹</span></div>
+    </button>
+  </section>
+
+  <nav id="tabbar" class="glass">
+    <button data-tab="home" class="on"><span class="ti">☀︎</span>امروز</button>
+    <button data-tab="duas"><span class="ti">❦</span>دعاها</button>
+    <button data-tab="tools"><span class="ti">✦</span>ابزار</button>
+  </nav>
 
   <!-- READER -->
   <section id="reader" class="view" hidden>
@@ -92,6 +127,7 @@
   <!-- TASBIH -->
   <section id="tasbih" class="view dark" hidden>
     <div class="paperdark"></div>
+    <canvas id="galaxy"></canvas>
     <div class="topbar"><button class="round" data-back>‹</button><div class="tb-title">ذکرشمار</div><button class="round" id="tReset">↺</button></div>
     <div class="tmodes" id="tModes"></div>
     <button class="ring" id="ring">
@@ -108,6 +144,7 @@
     <div class="topbar"><button class="round" data-back>‹</button><div class="tb-title">قبله‌نما</div><span></span></div>
     <div class="qbody">
       <div class="dialwrap">
+        <div class="pulse" id="pulse"><i></i><i></i><i></i></div>
         <div class="beam" id="beam"></div>
         <img class="dial" id="dial" src="web/img/compass_dial.jpg" alt="">
         <div class="kaaba" id="kaaba">🕋</div>
