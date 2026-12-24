@@ -74,7 +74,8 @@ const persian = d => {
   const p = {}; new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).formatToParts(d).forEach(x => p[x.type] = x.value);
   return `${p.weekday} ${p.day} ${p.month} ${p.year}`;
 };
-const hijri = d => new Intl.DateTimeFormat('fa-IR-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+// Iran's official calendar starts its months one day after Umm al-Qura in 1448.
+const hijri = d => new Intl.DateTimeFormat('fa-IR-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(d.getTime() - 86400e3));
 
 // Painted sky for this hour, cross-fading to the next.
 function skyFor(now, day) {
